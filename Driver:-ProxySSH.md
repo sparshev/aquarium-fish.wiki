@@ -12,7 +12,7 @@ Allows users to establish connection with any debug-capable Resource.
 ## How to use
 
 1. You need to use provider driver that supports ProxySSH, so here is the list with links on how to use those:
-   * [AWS ProxySSH gate needs](/adobe/aquarium-fish/wiki/Driver:-AWS#proxyssh-gate-needs)
+   * [AWS ProxySSH gate needs](/sparshev/aquarium-fish/wiki/Driver:-AWS#proxyssh-gate-needs)
 2. You need to know your Application UID to request the Resource UID:
    ```
    $ curl -u "$USER:$TOKEN" -k "https://aquarium-fish-1.node.example.com:8001/api/v1/application/$APP_UID/resource"

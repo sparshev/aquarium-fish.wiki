@@ -27,7 +27,7 @@ machines), but it allows you to pay none for the time dedicated host is just sit
 
 The rest of the dedicated hosts are running as usual and releasing when not in use anymore.
 
-#### [Budgeting simulator](https://github.com/adobe/aquarium-fish/blob/main/docs/drivers/aws/aws_simulator/aws_dedicated_mac_pool_simulator.py)
+#### [Budgeting simulator](https://github.com/sparshev/aquarium-fish/blob/main/docs/drivers/aws/aws_simulator/aws_dedicated_mac_pool_simulator.py)
 
 The budgeting for such complicated system could be a pain, so I've added a simple simulator for
 this purpose. It will input the workloads data in CSV format (check script header) and passes it

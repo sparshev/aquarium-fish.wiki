@@ -16,7 +16,7 @@ VMware Fusion/Workstation is installed properly.
 To use the provider driver you need:
 * Install VMware Fusion or Workstation
 * Make sure it have the license configured and can run VM
-* Create the image - [Aquarium Bait](https://github.com/adobe/aquarium-bait) will be the simplest way
+* Create the image - [Aquarium Bait](https://github.com/sparshev/aquarium-bait) will be the simplest way
 * Run the Aquarium Fish node, create Label and send Application to receive the resource you want
 
 ## Configuration

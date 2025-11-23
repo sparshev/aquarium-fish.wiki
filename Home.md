@@ -28,16 +28,16 @@ When the cluster receives a resource request (Application), each node computes i
 
 Each node also manages resources to quickly respond to requests. For example, if the demand for a resource like **xcode12.2** is high, some nodes can predict this and begin provisioning resources ahead of time to meet demand. While there's still work to be done, implementing such functionality is more straightforward than it may appear.
 
-A typical usage path involves the following steps (see the [example scripts](https://github.com/adobe/aquarium-fish/blob/main/examples) for more details):
+A typical usage path involves the following steps (see the [example scripts](https://github.com/sparshev/aquarium-fish/blob/main/examples) for more details):
 
 1. **Run Fish Cluster**: Start the desired number of nodes on an available pool of machines (or just one machine) and join them. You can designate one node as the seed and connect others to it. The cluster will form automatically.
 2. **Create a Label**: Labels describe the environment, ensuring that the specified label is exactly what you need. While labels are immutable, you can create new versions of labels.
-3. **Create an Application**: To request a resource, form an application. The cluster will review the request, and each node will vote during the [election process](https://github.com/adobe/aquarium-fish#how-the-cluster-choose-node-for-resource-allocation). A node will be selected to provide the resource.
+3. **Create an Application**: To request a resource, form an application. The cluster will review the request, and each node will vote during the [election process](https://github.com/sparshev/aquarium-fish#how-the-cluster-choose-node-for-resource-allocation). A node will be selected to provide the resource.
 4. **Monitor Resource Allocation**: The election process may take some time depending on the cluster load. Be sure to check the application status and ensure it hasn't encountered an error.
 5. **Use the Resource**: Once the resource is allocated, you can typically begin using it (e.g., in a Jenkins CI Agent). However, resource availability depends on the cluster setup and driver configurations.
 6. **Deallocate the Resource**: Once you've completed your workload, remember to deallocate the resource to free it up for others.
 
-For a deeper understanding of internal resources, check out the [Protobuf spec documentation](https://github.com/adobe/aquarium-fish/blob/main/proto/). It contains valuable information about the objects used by the Fish cluster.
+For a deeper understanding of internal resources, check out the [Protobuf spec documentation](https://github.com/sparshev/aquarium-fish/blob/main/proto/). It contains valuable information about the objects used by the Fish cluster.
 
 ### Permissions
 

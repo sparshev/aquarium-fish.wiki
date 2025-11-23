@@ -2,10 +2,10 @@ Aquarium originated as an experimental project aimed at managing organizational 
 
 ## Components
 
-* [Aquarium Bait](https://github.com/adobe/aquarium-bait) - image builder
-* [Aquarium Fish](https://github.com/adobe/aquarium-fish) - resource management daemon
-* [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins) - Jenkins plugin
-* [Packer Plugin Aquarium](https://github.com/adobe/packer-plugin-aquarium) - Packer plugin
+* [Aquarium Bait](https://github.com/sparshev/aquarium-bait) - image builder
+* [Aquarium Fish](https://github.com/sparshev/aquarium-fish) - resource management daemon
+* [Aquarium Net Jenkins](https://github.com/sparshev/aquarium-net-jenkins) - Jenkins plugin
+* [Packer Plugin Aquarium](https://github.com/sparshev/packer-plugin-aquarium) - Packer plugin
 
 ## How It Works
 
@@ -40,9 +40,9 @@ Initially, the primary need was for a reliable and stable CI/Release infrastruct
 
 The first milestone was decoupling Jenkins agents from the controller, supported by stable build images - thus the Aquarium proof of concept (PoC) was born. Experience with cloud services and Kubernetes demonstrated promising methods to meet these challenges, prompting further experimentation.
 
-### [Aquarium Bait](https://github.com/adobe/aquarium-bait)
+### [Aquarium Bait](https://github.com/sparshev/aquarium-bait)
 
-[Aquarium Bait](https://github.com/adobe/aquarium-bait) was the first component developed, aimed at reliably baking build and test images for the CI/Release environments, because pure configuration management approach proved overly complex, largely due to systems attempting to maintain end state without knowing their prior state - a flawed strategy by nature. Layered image builds addressed this by executing configuration scripts a single time on a known previous image state.
+[Aquarium Bait](https://github.com/sparshev/aquarium-bait) was the first component developed, aimed at reliably baking build and test images for the CI/Release environments, because pure configuration management approach proved overly complex, largely due to systems attempting to maintain end state without knowing their prior state - a flawed strategy by nature. Layered image builds addressed this by executing configuration scripts a single time on a known previous image state.
 
 VMWare VMX (Fusion/Workstation) was chosen for the PoC for several reasons:
 
@@ -63,9 +63,9 @@ Development focused initially on MacOS (and later Windows) due to automation cha
 
 The first cloud driver implemented was AWS, thanks to the platform's abstraction-friendly architecture. While layered images weren't linked in the cloud, AWS storage still allowed efficient use.
 
-### [Aquarium Fish](https://github.com/adobe/aquarium-fish)
+### [Aquarium Fish](https://github.com/sparshev/aquarium-fish)
 
-[Aquarium Fish](https://github.com/adobe/aquarium-fish) was the next logical step, relying on pre-built images. A distributed system required internal data synchronization, and [DQLite](https://github.com/canonical/dqlite) was initially selected to avoid implementing cluster consensus mechanisms. However, due to limitations in cross-platform support and its C-based nature, DQLite was replaced with Go-based SQLite with custom synchronization, and later, with a Bitcask key-value store to handle high parallelism.
+[Aquarium Fish](https://github.com/sparshev/aquarium-fish) was the next logical step, relying on pre-built images. A distributed system required internal data synchronization, and [DQLite](https://github.com/canonical/dqlite) was initially selected to avoid implementing cluster consensus mechanisms. However, due to limitations in cross-platform support and its C-based nature, DQLite was replaced with Go-based SQLite with custom synchronization, and later, with a Bitcask key-value store to handle high parallelism.
 
 Golang was selected for its dqlite bindings, lack of GIL, extensive package ecosystem, and ability to produce single binaries.
 
@@ -73,15 +73,15 @@ The database object model was tailored to distributed cluster needs. For instanc
 
 The architecture adopted proven patterns (K-V DB, Protobuf, plugins), evolving into a lightweight user-space service. It also tackled security concerns by sandboxing execution environments, limiting access, and destroying resources post-use.
 
-### [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins)
+### [Aquarium Net Jenkins](https://github.com/sparshev/aquarium-net-jenkins)
 
-[Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins) was the final component, demonstrating how Jenkins could dynamically request agents from Aquarium Fish. For this to work, both Aquarium Fish and Bait images needed metadata processing (similar to cloud-init), which the plugin provides (agent name, secret, Jenkins URL, etc.).
+[Aquarium Net Jenkins](https://github.com/sparshev/aquarium-net-jenkins) was the final component, demonstrating how Jenkins could dynamically request agents from Aquarium Fish. For this to work, both Aquarium Fish and Bait images needed metadata processing (similar to cloud-init), which the plugin provides (agent name, secret, Jenkins URL, etc.).
 
 Built on the [Scripted Cloud Plugin](https://plugins.jenkins.io/scripted-cloud-plugin/), it simplifies functionality akin to the [Kubernetes Plugin](https://plugins.jenkins.io/kubernetes/). It uses Jenkins’ cloud extension point to detect queued workloads and match them with available Aquarium Fish resources. A request is issued to the cluster, which allocates and provisions a node, connects it back to Jenkins, and tears it down post-execution.
 
 Though relatively simple, the plugin encapsulates the key principles of interacting with the Aquarium API. It uses Protobuf-generated client code and can bootstrap from an init host while dynamically discovering other cluster nodes for redundancy.
 
-### [Packer Plugin Aquarium](https://github.com/adobe/packer-plugin-aquarium)
+### [Packer Plugin Aquarium](https://github.com/sparshev/packer-plugin-aquarium)
 
 The plugin allows to use Aquarium as the builder and resource provider for Hashicorp Packer. It's recent addition and still in developement, but already can help to test the images building with Aquarium Bait using ProxySSH feature of Aquarium Fish. So now it should be much easier to organize automated images build process using nothing but already established Aquarium ecosystem.
 

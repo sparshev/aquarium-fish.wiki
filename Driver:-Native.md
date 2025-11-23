@@ -48,7 +48,7 @@ To use the provider driver you need:
          _aquarium-fish ALL=(root) NOPASSWD:NOEXEC: /usr/bin/dscl . delete /Users/fish-[a-z][a-z][a-z][a-z][a-z][a-z]
          _aquarium-fish ALL=(root) NOPASSWD:NOEXEC: /bin/rm -rf /Users/fish-[a-z][a-z][a-z][a-z][a-z][a-z]
          ```
-* Create the image - [Aquarium Bait](https://github.com/adobe/aquarium-bait) will be the simplest way
+* Create the image - [Aquarium Bait](https://github.com/sparshev/aquarium-bait) will be the simplest way
 * Run the Aquarium Fish node, create Label and send Application to receive the resource you want
 
 ## Configuration

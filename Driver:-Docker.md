@@ -15,7 +15,7 @@ installed and in remote config you will need to setup it properly to use the rem
 
 To use the provider driver you need:
 * Install Docker
-* Create the image - [Aquarium Bait](https://github.com/adobe/aquarium-bait) will be the simplest way
+* Create the image - [Aquarium Bait](https://github.com/sparshev/aquarium-bait) will be the simplest way
 * Run the Aquarium Fish node, create Label and send Application to receive the resource you want
 
 NOTE: The images are not pulled from dockerhub, aquarium-fish uses distillated tar archives of the docker images to preserve the images tree.
